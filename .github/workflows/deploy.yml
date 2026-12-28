@@ -41,6 +41,14 @@ jobs:
           git diff --cached --quiet || git commit -m "site: 余烬三部曲官网（与源站逐字节一致） [skip ci]"
           git push
 
+      - name: enable pages best effort
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages" -f "build_type=workflow" 2>&1 || \
+          gh api -X PUT "repos/${{ github.repository }}/pages" -f "build_type=workflow" 2>&1 || true
+
       - name: setup pages
         uses: actions/configure-pages@v5
         with:
