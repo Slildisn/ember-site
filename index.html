@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>余烬 EMBER · 末日生存三部曲 | CYRENE</title>
+<meta name="description" content="《余烬》系列官网：死寂防线、残响十年、余烬3。同一场灰烬病毒，一条十年的时间线。两部浏览器直接玩，一部安卓原生 APK。">
+<meta name="theme-color" content="#07060b">
+<meta property="og:title" content="余烬 EMBER · 末日生存三部曲">
+<meta property="og:description" content="灰烬病毒撕开旧城区的第十年，无线电里还有人说话。">
+<meta property="og:image" content="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-battle.jpg">
+<style>
+  :root{
+    --ink:#07060b;
+    --ink-2:#0c0a13;
+    --panel:#11101a;
+    --panel-2:#171522;
+    --line:rgba(217,169,79,.16);
+    --line-soft:rgba(255,255,255,.07);
+    --fg:#eae4d8;
+    --dim:#9a9184;
+    --dim-2:#6b655c;
+    --gold:#d9a94f;
+    --gold-hi:#f2cb80;
+    --pink:#ff6f9c;
+    --green:#7ad67a;
+    --violet:#7b64c4;
+    --e1:#7ad67a;
+    --e2:#d9a94f;
+    --e3:#ff6f9c;
+    --r:14px;
+    --r-lg:22px;
+    --max:1180px;
+    --read:64ch;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ink);color:var(--fg);font-family:var(--font);
+    line-height:1.75;font-size:16px;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(900px 520px at 78% -8%,rgba(217,169,79,.10),transparent 68%),
+      radial-gradient(760px 520px at 6% 12%,rgba(123,100,196,.10),transparent 70%),
+      radial-gradient(1000px 700px at 50% 108%,rgba(255,111,156,.07),transparent 72%);
+  }
+  .ash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+  .ash canvas{display:block;width:100%;height:100%}
+  a{color:var(--gold-hi);text-decoration:none}
+  a:hover{color:#fff}
+  a:focus-visible,button:focus-visible,summary:focus-visible{
+    outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  h1,h2,h3{line-height:1.22;margin:0;font-weight:800;letter-spacing:.01em}
+  p{margin:0}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(18px,5vw,44px)}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:linear-gradient(to bottom,rgba(7,6,11,.94),rgba(7,6,11,.72));
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
+  .brand{
+    display:flex;align-items:baseline;gap:8px;font-weight:800;letter-spacing:.28em;
+    color:var(--fg);font-size:15px;flex:0 0 auto;text-indent:.28em;
+  }
+  .brand span{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--gold);
+    font-weight:600;opacity:.9;
+  }
+  .nav{
+    display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;padding:7px 11px;border-radius:999px;font-size:13.5px;color:var(--dim);
+    white-space:nowrap;letter-spacing:.04em;
+  }
+  .nav a:hover,.nav a.is-active{color:var(--fg);background:rgba(217,169,79,.10)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;z-index:2;padding:clamp(40px,9vh,96px) 0 clamp(28px,5vh,52px)}
+  .hero .wrap{position:relative}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);opacity:.85;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(56px,17vw,148px);letter-spacing:.06em;line-height:.94;
+    text-indent:.06em;margin-bottom:10px;
+    background:linear-gradient(172deg,#fff5e2 4%,#e6c78c 34%,#b98a3d 68%,#6d4a1c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 12px 40px rgba(217,169,79,.20));
+  }
+  .hero h1 em{
+    display:block;font-style:normal;font-family:var(--mono);font-weight:600;
+    font-size:clamp(11px,2.6vw,15px);letter-spacing:.62em;color:var(--gold);
+    -webkit-text-fill-color:var(--gold);opacity:.62;margin-top:14px;text-indent:.62em;
+  }
+  .tagline{
+    font-size:clamp(17px,4.4vw,24px);line-height:1.62;max-width:34ch;
+    color:#f3ece0;margin:22px 0 10px;letter-spacing:.01em;
+  }
+  .hero-sub{max-width:52ch;color:var(--dim);font-size:15px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;
+    font-size:14.5px;font-weight:700;letter-spacing:.02em;border:1px solid transparent;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn--gold{background:linear-gradient(135deg,#e8bd6e,#b9873a);color:#170f02;box-shadow:0 12px 30px -14px rgba(217,169,79,.9)}
+  .btn--gold:hover{color:#170f02;box-shadow:0 16px 36px -14px rgba(217,169,79,1)}
+  .btn--pink{background:linear-gradient(135deg,#ff8fb0,#d1446f);color:#1a0510;box-shadow:0 12px 30px -14px rgba(255,111,156,.9)}
+  .btn--pink:hover{color:#1a0510}
+  .btn--ghost{border-color:rgba(255,255,255,.20);color:var(--fg);background:rgba(255,255,255,.03)}
+  .btn--ghost:hover{border-color:rgba(217,169,79,.6);background:rgba(217,169,79,.08)}
+  .btn small{font-family:var(--mono);font-size:11px;opacity:.66;letter-spacing:.06em}
+
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.10em;color:var(--dim-2);
+    text-transform:uppercase;
+  }
+  .hero-facts li{display:flex;align-items:center;gap:7px}
+  .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.7}
+
+  /* 频率波形 */
+  .wave{margin:clamp(30px,6vh,54px) 0 0;position:relative}
+  .wave svg{display:block;width:100%;height:auto}
+  .wave figcaption{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--dim-2);
+    margin-top:8px;text-transform:uppercase;
+  }
+
+  /* ---------- 通用 section ---------- */
+  section{position:relative;z-index:2}
+  .sec{padding:clamp(52px,9vh,96px) 0;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:clamp(24px,4vh,40px)}
+  .sec-num{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;color:var(--gold);opacity:.75;
+  }
+  .sec-head h2{font-size:clamp(22px,5.4vw,30px);letter-spacing:.02em}
+  .sec-head p{color:var(--dim);font-size:14.5px;max-width:56ch;flex:1 1 100%}
+
+  /* ---------- 时间线 ---------- */
+  .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .tl li{
+    display:grid;grid-template-columns:auto 1fr;gap:18px;
+    padding:26px 0;border-top:1px solid var(--line-soft);
+  }
+  .tl li:first-child{border-top:0;padding-top:0}
+  .tl-mark{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim-2);
+    width:74px;flex:0 0 auto;text-align:center;
+  }
+  .tl-mark b{
+    width:11px;height:11px;border-radius:50%;border:2px solid var(--c,var(--gold));
+    box-shadow:0 0 0 4px rgba(217,169,79,.10);background:var(--ink);
+  }
+  .tl-body h3{font-size:clamp(17px,4.2vw,21px);margin-bottom:6px}
+  .tl-body h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--c,var(--gold));opacity:.8;margin-left:8px;font-weight:600}
+  .tl-body p{color:var(--dim);font-size:14.5px;max-width:60ch}
+  .tl-state{
+    display:inline-flex;align-items:center;gap:6px;margin-top:11px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--c,var(--gold));
+    border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.9;
+  }
+
+  /* ---------- 作品区块 ---------- */
+  .work{padding:clamp(52px,9vh,104px) 0;border-top:1px solid var(--line-soft);--c:var(--gold)}
+  .work--e1{--c:var(--e1)}
+  .work--e2{--c:var(--e2)}
+  .work--e3{--c:var(--e3)}
+  .work-tag{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--c);opacity:.9;margin-bottom:14px;
+  }
+  .work-tag::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+  .work h2{
+    font-size:clamp(30px,8.6vw,56px);letter-spacing:.02em;margin-bottom:16px;line-height:1.06;
+  }
+  .work h2 small{
+    display:block;font-family:var(--mono);font-weight:600;font-size:clamp(10px,2.4vw,12.5px);
+    letter-spacing:.30em;color:var(--c);opacity:.66;margin-top:10px;text-transform:uppercase;
+  }
+  .lede{font-size:clamp(15.5px,4vw,18px);color:#e2dacb;max-width:var(--read);line-height:1.78}
+  .lede + .lede{margin-top:12px;color:var(--dim);font-size:15px}
+
+  figure{margin:0}
+  .shot{
+    position:relative;border-radius:var(--r);overflow:hidden;
+    border:1px solid rgba(255,255,255,.10);background:var(--panel);
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .shot img{width:100%;aspect-ratio:1688/780;object-fit:cover;background:#0b0910;cursor:zoom-in}
+  .shot::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(7,6,11,.42),transparent 42%);
+  }
+  figcaption{
+    font-size:12.5px;color:var(--dim-2);margin-top:10px;line-height:1.6;
+    padding-left:12px;border-left:2px solid rgba(217,169,79,.32);
+  }
+
+  .grid-2{display:grid;gap:clamp(20px,4vw,44px);grid-template-columns:1fr;align-items:start}
+  @media(min-width:900px){
+    .grid-2{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+    .grid-2--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr)}
+  }
+  .shots-2{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:560px){.shots-2{grid-template-columns:1fr 1fr}}
+
+  /* 要点列表 */
+  .points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px}
+  .points li{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14.5px;color:var(--dim);line-height:1.72}
+  .points b{color:var(--fg);font-weight:700}
+  .points .k{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--c);
+    border:1px solid color-mix(in srgb,var(--c) 42%,transparent);border-radius:6px;
+    padding:2px 7px;height:fit-content;margin-top:3px;white-space:nowrap;opacity:.92;
+  }
+
+  /* 表格 */
+  .tbl-wrap{overflow-x:auto;margin-top:22px;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--line-soft);border-radius:var(--r);background:rgba(255,255,255,.015)}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+  caption{
+    caption-side:top;text-align:left;padding:12px 14px 0;font-size:12px;color:var(--dim-2);
+    letter-spacing:.06em;
+  }
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+  thead th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dim-2);font-weight:600;background:rgba(255,255,255,.02);white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  tbody th{font-weight:700;color:var(--fg);white-space:nowrap}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#e8dfcd;white-space:nowrap}
+  td.note{color:var(--dim)}
+
+  /* 噪音刻度 */
+  .noise{margin-top:26px;border:1px solid var(--line-soft);border-radius:var(--r);padding:18px 18px 14px;background:rgba(255,255,255,.015)}
+  .noise h3{font-size:13px;font-family:var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:600;margin-bottom:4px}
+  .noise p.note{font-size:12.5px;color:var(--dim-2);margin-bottom:16px}
+  .noise-row{display:grid;grid-template-columns:64px 1fr 78px;align-items:center;gap:12px;padding:5px 0;font-size:13px}
+  .noise-row .lb{color:var(--fg);white-space:nowrap;font-weight:600}
+  .noise-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+  .noise-bar i{display:block;height:100%;border-radius:999px;transform-origin:left center}
+  .noise-row .vl{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+  .noise-legend{margin-top:12px;font-size:12px;color:var(--dim-2);line-height:1.6}
+
+  /* 角色卡（余烬3） */
+  .cast{display:grid;gap:12px;grid-template-columns:1fr;margin-top:24px}
+  @media(min-width:620px){.cast{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.cast{grid-template-columns:repeat(5,1fr)}}
+  .cast article{
+    border:1px solid var(--line-soft);border-radius:var(--r);padding:16px 15px;
+    background:linear-gradient(165deg,rgba(255,111,156,.05),rgba(255,255,255,.012));
+    display:flex;flex-direction:column;gap:7px;
+  }
+  .cast h3{font-size:15.5px;display:flex;align-items:baseline;gap:7px}
+  .cast h3 span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim-2);font-weight:500}
+  .cast .role{font-size:11.5px;color:var(--pink);font-family:var(--mono);letter-spacing:.08em;opacity:.9}
+  .cast p{font-size:13px;color:var(--dim);line-height:1.65}
+  .cast .num{font-family:var(--mono);font-size:11px;color:var(--dim-2);margin-top:auto;padding-top:6px}
+
+  /* Ember3 界面示意 */
+  .ui-demo{margin-top:26px;border:1px solid var(--line-soft);border-radius:var(--r-lg);overflow:hidden;background:#0a0812}
+  .ui-tabs{display:flex;gap:4px;padding:10px 10px 0;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line-soft)}
+  .ui-tabs button{
+    appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;font-size:13px;
+    padding:9px 16px;border-radius:9px 9px 0 0;cursor:pointer;letter-spacing:.06em;
+    border-bottom:2px solid transparent;transition:color .15s,border-color .15s,background .15s;
+  }
+  .ui-tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--pink);background:rgba(255,111,156,.08)}
+  .ui-tabs button:hover{color:var(--fg)}
+  .ui-pane{padding:clamp(10px,2.4vw,18px)}
+  .ui-pane svg{display:block;width:100%;height:auto;border-radius:10px;background:#07060d}
+  .ui-pane[hidden]{display:none}
+  .ui-cap{font-size:12.5px;color:var(--dim-2);padding:10px 2px 2px;line-height:1.65}
+
+  /* 下载块 */
+  .dl{
+    margin-top:30px;border:1px solid rgba(255,111,156,.30);border-radius:var(--r-lg);
+    padding:clamp(18px,3.4vw,26px);background:
+      radial-gradient(600px 240px at 100% 0%,rgba(255,111,156,.12),transparent 70%),
+      rgba(255,255,255,.018);
+    display:grid;gap:18px;grid-template-columns:1fr;align-items:center;
+  }
+  @media(min-width:760px){.dl{grid-template-columns:auto 1fr auto}}
+  .dl-icon{width:64px;height:64px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:#0b0913;object-fit:cover}
+  .dl h3{font-size:16px;margin-bottom:5px}
+  .dl p{font-size:13px;color:var(--dim);line-height:1.7}
+  .dl p b{color:var(--fg);font-family:var(--mono);font-size:12px;font-weight:600}
+  .dl .btn{justify-self:start}
+  @media(min-width:760px){.dl .btn{justify-self:end}}
+
+  /* 世界观 */
+  .myth{display:grid;gap:clamp(20px,4vw,40px);grid-template-columns:1fr}
+  @media(min-width:900px){.myth{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+  .quote{
+    border-left:2px solid rgba(217,169,79,.4);padding:4px 0 4px 18px;margin:26px 0 0;
+    font-size:15px;color:#ded5c4;line-height:1.8;
+  }
+  .quote cite{display:block;font-style:normal;font-family:var(--mono);font-size:11px;
+    letter-spacing:.14em;color:var(--dim-2);margin-top:9px}
+  .principles{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .principles li{border-top:1px solid var(--line-soft);padding-top:14px}
+  .principles li:first-child{border-top:0;padding-top:0}
+  .principles h3{font-size:14.5px;margin-bottom:6px;color:var(--fg)}
+  .principles h3 span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);opacity:.8;margin-right:8px}
+  .principles p{font-size:13.5px;color:var(--dim);line-height:1.72}
+
+  /* 页脚 */
+  footer{position:relative;z-index:2;border-top:1px solid var(--line-soft);padding:clamp(34px,6vh,56px) 0 calc(clamp(34px,6vh,56px) + env(safe-area-inset-bottom))}
+  .foot-grid{display:grid;gap:26px;grid-template-columns:1fr}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot-grid h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim-2);margin-bottom:12px;font-weight:600}
+  .foot-links{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
+  .foot-links a{color:var(--dim)}
+  .foot-links a:hover{color:var(--gold-hi)}
+  .foot-note{font-size:12.5px;color:var(--dim-2);line-height:1.7;max-width:44ch;margin-top:14px}
+  .foot-end{
+    margin-top:32px;padding-top:18px;border-top:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim-2);
+    display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;
+  }
+
+  /* Lightbox */
+  dialog#lb{
+    border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:0;background:#08070d;
+    max-width:min(96vw,1400px);width:100%;color:var(--fg);
+  }
+  dialog#lb::backdrop{background:rgba(4,3,8,.92);backdrop-filter:blur(4px)}
+  dialog#lb img{width:100%;height:auto;display:block}
+  dialog#lb .lb-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px 14px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line-soft);
+  }
+  dialog#lb button{
+    appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);
+    color:var(--fg);font:inherit;font-size:12.5px;padding:6px 14px;border-radius:999px;cursor:pointer;
+  }
+
+  /* 打印 */
+  @media print{
+    .ash,.topbar,.wave,.ui-tabs,dialog{display:none!important}
+    body{background:#fff;color:#111}
+    body::before{display:none}
+    .sec,.work{border-top:1px solid #ccc;padding:18px 0;break-inside:avoid}
+    .hero h1{color:#111;-webkit-text-fill-color:#111;filter:none}
+    .btn,.dl{border:1px solid #bbb;background:#f6f6f6!important;color:#111!important;box-shadow:none}
+    .shot{box-shadow:none;border-color:#ccc}
+    a{color:#0b4f8a;text-decoration:underline}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:9px;color:#666;word-break:break-all}
+    .cast,.tl,.points,.principles{break-inside:avoid}
+    table{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="ash" aria-hidden="true"><canvas id="ashCanvas"></canvas></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">余烬<span>EMBER</span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#timeline">时间线</a>
+      <a href="#dead-defense">死寂防线</a>
+      <a href="#echoes">残响十年</a>
+      <a href="#ember3">余烬3</a>
+      <a href="#world">世界观</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">CYRENE · 末日生存三部曲</p>
+      <h1>余烬<em>EMBER / SURVIVAL</em></h1>
+      <p class="tagline">灰烬病毒撕开旧城区的第十年，无线电里还有人说话。</p>
+      <p class="hero-sub">三部作品，一条时间线，同一群幸存者。两部打开浏览器就能玩，一部装进安卓手机。</p>
+      <div class="hero-actions">
+        <a class="btn btn--ghost" href="https://slildisn.github.io/l4d-survival/" target="_blank" rel="noopener noreferrer">玩《死寂防线》<small>3D FPS</small></a>
+        <a class="btn btn--gold" href="https://slildisn.github.io/ember-arena/" target="_blank" rel="noopener noreferrer">玩《残响十年》<small>2.5D</small></a>
+        <a class="btn btn--pink" href="https://github.com/Slildisn/new-repo/releases/download/v0.1.0/Ember3-debug.apk" target="_blank" rel="noopener noreferrer">下载《余烬3》APK<small>2.6 MB</small></a>
+      </div>
+      <ul class="hero-facts">
+        <li>3 部作品</li>
+        <li>2 部免安装</li>
+        <li>1 个安卓 APK</li>
+        <li>全部离线可玩</li>
+      </ul>
+
+      <figure class="wave">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" role="img" aria-labelledby="waveT waveD">
+          <title id="waveT">无线电频率波形</title>
+          <desc id="waveD">一条横贯页面的信号波形，左右两端衰减为噪点，中间三个波峰分别对应三部作品的时间锚点。</desc>
+          <defs>
+            <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#d9a94f" stop-opacity="0"/>
+              <stop offset=".12" stop-color="#d9a94f" stop-opacity=".55"/>
+              <stop offset=".5" stop-color="#f2cb80" stop-opacity=".95"/>
+              <stop offset=".88" stop-color="#ff6f9c" stop-opacity=".6"/>
+              <stop offset="1" stop-color="#ff6f9c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="60" x2="1200" y2="60" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+          <path d="M0 60 L60 60 L72 54 L80 66 L92 60 L130 60 L142 38 L150 82 L158 44 L166 76 L176 60 L300 60 L316 22 L324 98 L334 34 L342 88 L352 60 L520 60 L536 40 L544 80 L552 46 L560 74 L570 60 L700 60 L716 30 L724 92 L734 40 L742 82 L752 60 L900 60 L916 48 L924 72 L932 52 L940 68 L950 60 L1080 60 L1092 57 L1100 63 L1110 60 L1200 60"
+            fill="none" stroke="url(#wg)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="#d9a94f" opacity=".85">
+            <circle cx="176" cy="60" r="2.6"/><circle cx="570" cy="60" r="2.6"/><circle cx="950" cy="60" r="2.6"/>
+          </g>
+          <g font-family="ui-monospace,monospace" font-size="9" fill="#6b655c" letter-spacing="1.5">
+            <text x="176" y="104" text-anchor="middle">疫情第 7 天</text>
+            <text x="570" y="104" text-anchor="middle">十年后</text>
+            <text x="950" y="104" text-anchor="middle">残响之后</text>
+          </g>
+        </svg>
+        <figcaption>信号强度 · 三段可玩 / 可装</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>一条十年的线</h2>
+        <p>《余烬》不是三款互不相干的游戏。它们共享同一场疫情、同一座旧城区、同一个在无线电里说话的人——林晚。</p>
+      </div>
+      <ol class="tl">
+        <li>
+          <div class="tl-mark" style="--c:var(--e1)"><b></b>第 7 天</div>
+          <div class="tl-body" style="--c:var(--e1)">
+            <h3>余烬 · 死寂防线<span>EMBER: DEAD DEFENSE</span></h3>
+            <p>疫情爆发第七天，秦野带队从死寂街区往外走：清尸潮、拉机关、顶住最后一波，四章一路推到跨海大桥与天台，赶最后一班接应。</p>
+            <span class="tl-state">浏览器 3D 第一人称 · 可玩</span>
+          </div>
+        </li>
+        <li>
+          <div class="tl-mark" style="--c:var(--e2)"><b></b>十年后</div>
+          <div class="tl-body" style="--c:var(--e2)">
+            <h3>余烬2 · 残响十年<span>EMBER 2: ECHOES OF A DECADE</span></h3>
+            <p>旧城区断联，据点缺药缺电。林晚在据点重建无线电调度网，派拾荒小队回访四处旧战场，搜物资、恢复旧电台与电闸，再把东西带回去。</p>
+            <span class="tl-state">等距 2.5D 搜刮生存 · 可玩</span>
+          </div>
+        </li>
+        <li>
+          <div class="tl-mark" style="--c:var(--e3)"><b></b>残响之后</div>
+          <div class="tl-body" style="--c:var(--e3)">
+            <h3>余烬3<span>EMBER 3 · v0.1.0 垂直切片</span></h3>
+            <p>白天抢在噪音把它们引来之前搜完，夜里守住最后一段频率。电台修到 100%，空袭才能到；修不到，就只能靠沙袋和弹匣撑到天亮。</p>
+            <span class="tl-state">安卓原生 Kotlin · APK</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <article class="work work--e1" id="dead-defense">
+    <div class="wrap">
+      <p class="work-tag">01 · 浏览器 3D 第一人称</p>
+      <h2>余烬 · 死寂防线<small>EMBER: DEAD DEFENSE</small></h2>
+      <p class="lede">五名幸存者穿越丧尸围困的废弃街区。纯浏览器的第一人称生存射击，四章战役、五类特殊感染者、可指挥的 AI 队友。</p>
+
+      <div class="grid-2" style="margin-top:clamp(22px,4vw,36px)">
+        <figure>
+          <div class="shot">
+            <img src="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-battle.jpg" width="1688" height="780" alt="《死寂防线》战役实机：第一人称视角，五人生存小队血条与尸群" data-full="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-battle.jpg">
+          </div>
+          <figcaption>844×390 手机横屏实机渲染 · 第一人称 + 五人血条 + 2×2 操作区</figcaption>
+        </figure>
+        <div>
+          <ul class="points">
+            <li><span class="k">选谁出战</span><span>谁就是第一人称，其余四人立刻变成 AI 队友，各有血量和定位。</span></li>
+            <li><span class="k">队友指令</span><span>「紧急集合」绕开障碍贴到你身边；「全队进攻」先归队、就位后队友前冲，你殿后跟随。</span></li>
+            <li><span class="k">救援</span><span>队友倒地不再作战，靠近可协助救起；阿琳会优先拉人，消耗医疗包复活阵亡队友。</span></li>
+            <li><span class="k">章节</span><span>清尸潮 → 拉机关 → 顶住最后一波 → 进安全屋过关，进度自动存档。</span></li>
+            <li><span class="k">技术</span><span>Three.js 0.160.0 + WebGL，单文件 <b>l4d-survival.html</b> 内联全部 CSS / JS / 音频合成。</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:24px">
+            <a class="btn btn--gold" href="https://slildisn.github.io/l4d-survival/" target="_blank" rel="noopener noreferrer">在线试玩</a>
+            <a class="btn btn--ghost" href="https://slildisn.github.io/l4d-survival/l4d-survival-pixel.html" target="_blank" rel="noopener noreferrer">旧版像素版</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>五名幸存者 · 选谁出战，谁就是第一人称</caption>
+          <thead>
+            <tr><th scope="col">角色</th><th scope="col">定位</th><th scope="col">生命</th><th scope="col">特点</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">秦野</th><td>突击队长 · 输出</td><td class="num">200</td><td class="note">均衡突击，标准移速，正面火力输出</td></tr>
+            <tr><th scope="row">阿琳</th><td>战地护士 · 医疗</td><td class="num">200</td><td class="note">每秒自愈，5m 内残血队友回血，救援/复活优先</td></tr>
+            <tr><th scope="row">老陈</th><td>重装老兵 · 肉盾</td><td class="num">320</td><td class="note">自带减伤，移速慢，顶前面吸引火力</td></tr>
+            <tr><th scope="row">小凯</th><td>极客黑客 · 辅助</td><td class="num">180</td><td class="note">清完一波自动黑入安全门，全队射击/装填加速</td></tr>
+            <tr><th scope="row">苏晴</th><td>冷面狙击手 · 狙击</td><td class="num">180</td><td class="note">后排远程高单体，优先点特感，也能救队友</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="shots-2" style="margin-top:clamp(20px,3.6vw,30px)">
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-menu.jpg" width="1688" height="780" alt="《死寂防线》主菜单，横屏两栏布局" data-full="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-menu.jpg" loading="lazy"></div>
+          <figcaption>主菜单 · 横屏两栏</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-roles.jpg" width="1688" height="780" alt="《死寂防线》选角界面，五人任选一人出战" data-full="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-roles.jpg" loading="lazy"></div>
+          <figcaption>选角 · 五人任选一人出战</figcaption>
+        </figure>
+      </div>
+
+      <ul class="points" style="margin-top:26px">
+        <li><span class="k">五类特感</span><span>喷吐者（远程压制）、拖拽者（贴脸拽人）、扑跃者（废墟埋伏扑击）、静默者（专挑落单）、重装巨怪（肉盾冲撞）。</span></li>
+        <li><span class="k">操作</span><span>手机横屏：左下摇杆移动 · 左上射击 · 右下 2×2（指令/手电、装填/跳跃）· 拖屏转视角。桌面端 WASD + 鼠标。</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="work work--e2" id="echoes">
+    <div class="wrap">
+      <p class="work-tag">02 · 等距 2.5D 搜刮生存</p>
+      <h2>余烬2 · 残响十年<small>EMBER 2: ECHOES OF A DECADE</small></h2>
+      <p class="lede">不是波次防守，也不是超级英雄。放轻脚步，别开太久的手电，尸群会循着声音过来。</p>
+      <p class="lede">十年前撤离的那五个人，如今有人还在据点。林晚把调度网重新架起来，派拾荒小队回到四处旧战场——断桥旧址、死寂街区、地下铁入口、废弃商场。</p>
+
+      <div class="grid-2" style="margin-top:clamp(22px,4vw,36px)">
+        <div>
+          <div class="noise">
+            <h3>噪音 / 实测发声半径</h3>
+            <p class="note">同一次实测（秦野，噪音系数 0.92），只改变姿态与手电，测尸群能听见多远。</p>
+            <div class="noise-row">
+              <span class="lb">静止</span>
+              <span class="noise-bar"><i style="width:1%;background:#5a6b58"></i></span>
+              <span class="vl">0 m</span>
+            </div>
+            <div class="noise-row">
+              <span class="lb">蹲走</span>
+              <span class="noise-bar"><i style="width:15%;background:#7ad67a"></i></span>
+              <span class="vl">13 m</span>
+            </div>
+            <div class="noise-row">
+              <span class="lb">蹲走+手电</span>
+              <span class="noise-bar"><i style="width:36%;background:#d9a94f"></i></span>
+              <span class="vl">31 m</span>
+            </div>
+            <div class="noise-row">
+              <span class="lb">走</span>
+              <span class="noise-bar"><i style="width:48%;background:#d9a94f"></i></span>
+              <span class="vl">42 m</span>
+            </div>
+            <div class="noise-row">
+              <span class="lb">跑</span>
+              <span class="noise-bar"><i style="width:100%;background:#e2564a"></i></span>
+              <span class="vl">88 m</span>
+            </div>
+            <p class="noise-legend">蹲走只发出 14 点噪音、走路 46、跑动 96、手电额外 34。跑起来快一倍，代价是全街都知道你在哪。</p>
+          </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li><span class="k">10 人</span><span>秦野、阿琳、老陈、小凯、苏晴，加上霍岩、夏蝉、白骁等，各有噪音、负重、医疗、黑入系数。</span></li>
+            <li><span class="k">5 状态</span><span>负重、手电电量、疼痛、体力、伤情同时生效，超负重直接降速。</span></li>
+            <li><span class="k">恢复</span><span>旧电台与旧电闸要读条恢复，陆鸣、小凯加速；完成后林晚广播，记进存档。</span></li>
+            <li><span class="k">死亡</span><span>死了就删档。没有复活，也没有第二次机会。</span></li>
+            <li><span class="k">技术</span><span>单个 HTML、纯 2D Canvas、零第三方依赖，可加进主屏当 PWA 离线玩。</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:24px">
+            <a class="btn btn--gold" href="https://slildisn.github.io/ember-arena/" target="_blank" rel="noopener noreferrer">在线试玩</a>
+            <a class="btn btn--ghost" href="https://github.com/Slildisn/ember-arena" target="_blank" rel="noopener noreferrer">源码</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="shots-2" style="margin-top:clamp(24px,4vw,38px)">
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-world.jpg" width="1400" height="646" alt="《残响十年》游戏主画面：斜 45° 等距视角的旧街区、玩家与尸群" data-full="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-world.jpg" loading="lazy"></div>
+          <figcaption>斜 45° 等距场景 · 程序化生成的旧街区</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-loot.jpg" width="1400" height="646" alt="《残响十年》搜刮容器时的读条界面" data-full="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-loot.jpg" loading="lazy"></div>
+          <figcaption>搜刮读条 · 读条期间站着不动最容易出事</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-radio.jpg" width="1400" height="646" alt="《残响十年》恢复旧电台后林晚在无线电中播报" data-full="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-radio.jpg" loading="lazy"></div>
+          <figcaption>恢复旧电台 · 林晚在无线电里接上话</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-boss.jpg" width="1400" height="646" alt="《残响十年》断桥旧址出现的区域 Boss 重装巨怪" data-full="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e2-boss.jpg" loading="lazy"></div>
+          <figcaption>重装巨怪 · 打不死的猎手，只能靠掩体甩掉</figcaption>
+        </figure>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>四处回访地点 · 前作的旧战场</caption>
+          <thead>
+            <tr><th scope="col">地点</th><th scope="col">抵达时的第一句话</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">死寂街区</th><td class="note">十年前守过的那条街，路面还留着弹痕。</td></tr>
+            <tr><th scope="row">地下铁入口</th><td class="note">台阶下黑得看不见底，先别急着下去。</td></tr>
+            <tr><th scope="row">废弃商场</th><td class="note">货架早被翻空了，配电箱也许还能用。</td></tr>
+            <tr><th scope="row">断桥旧址</th><td class="note">撤离圈和直升机残骸都在这儿，桥断了十年。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+
+  <article class="work work--e3" id="ember3">
+    <div class="wrap">
+      <p class="work-tag">03 · 安卓原生 · v0.1.0 垂直切片</p>
+      <h2>余烬3<small>EMBER 3 · 残响十年之后 · CYRENE 第 9 作</small></h2>
+      <p class="lede">电台将熄，余烬未冷。今夜，守住最后一段频率。</p>
+      <p class="lede">前两部是往外走，这一部是守下来。白天用行动点换废料和修复进度，夜里拿废料换来的装备守线——噪音会变成敌人数量，深挖一次多 50% 废料，也多一倍噪音。</p>
+
+      <div class="grid-2 grid-2--flip" style="margin-top:clamp(22px,4vw,36px)">
+        <div>
+          <ul class="points">
+            <li><span class="k">白天</span><span>行动点有限。快搜稳、深挖多 50% 废料但噪音翻倍还多引一只怪；修电台耗行动点又耗废料，每次行动都可能触发随机事件。</span></li>
+            <li><span class="k">噪音</span><span>每 10 点噪音，今晚多 1 个敌人；每 40 点，多 1 个特感。白天搜得越狠，夜里越难熬。</span></li>
+            <li><span class="k">夜晚</span><span>两波。第二波「咆哮者」出现、军方干扰启动；手动点射、弹匣换弹，守不住基地耐久就归零。</span></li>
+            <li><span class="k">空袭</span><span>电台修复到 100% 才能呼叫支援；干扰强度会削掉一部分伤害。</span></li>
+            <li><span class="k">反悔</span><span>每局一次。撤销上一步，用来救回一次手滑。</span></li>
+            <li><span class="k">技术</span><span>原生 Kotlin + 自定义 View 全 Canvas 自绘，不依赖任何 UI 框架，离线单机，存档可导出 JSON。</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:24px">
+            <a class="btn btn--ghost" href="https://github.com/Slildisn/new-repo" target="_blank" rel="noopener noreferrer">源码仓库</a>
+            <a class="btn btn--ghost" href="https://github.com/Slildisn/new-repo/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release 说明</a>
+          </div>
+        </div>
+        <div class="ui-demo">
+          <div class="ui-tabs" role="tablist" aria-label="余烬3 界面结构示意">
+            <button type="button" role="tab" id="tab-day" aria-controls="pane-day" aria-selected="true">白天 · 抢时间</button>
+            <button type="button" role="tab" id="tab-night" aria-controls="pane-night" aria-selected="false">夜晚 · 守电台</button>
+          </div>
+          <div class="ui-pane" id="pane-day" role="tabpanel" aria-labelledby="tab-day">
+            <svg viewBox="0 0 800 450" role="img" aria-labelledby="uiDayT uiDayD">
+              <title id="uiDayT">余烬3 白天界面结构示意</title>
+              <desc id="uiDayD">横屏界面：顶部为废料、剩余小时、电台修复进度与噪音；左侧列出四个搜刮地点，每个有快搜与深挖两个按钮；右侧是修电台面板；底部为行动日志与进入夜晚按钮。</desc>
+              <rect width="800" height="450" fill="#07060d"/>
+              <rect x="16" y="14" width="768" height="46" rx="8" fill="#12101c" stroke="#2a2438"/>
+              <text x="32" y="43" font-family="ui-monospace,monospace" font-size="13" fill="#d9a94f" letter-spacing="1">白天 · 行动点</text>
+              <g font-family="ui-monospace,monospace" font-size="11" fill="#9a9184">
+                <text x="212" y="34">废料</text><text x="212" y="50" font-size="14" fill="#eae4d8">30</text>
+                <text x="292" y="34">剩余小时</text><text x="292" y="50" font-size="14" fill="#eae4d8">12 h</text>
+                <text x="392" y="34">电台修复</text><text x="392" y="50" font-size="14" fill="#7ad67a">24%</text>
+                <text x="492" y="34">噪音</text><text x="492" y="50" font-size="14" fill="#ff6f9c">12</text>
+              </g>
+              <rect x="580" y="26" width="188" height="22" rx="11" fill="#1a1526" stroke="#3a2f4c"/>
+              <rect x="582" y="28" width="46" height="18" rx="9" fill="#7ad67a" opacity=".7"/>
+              <text x="674" y="41" font-family="ui-monospace,monospace" font-size="10" fill="#9a9184" text-anchor="middle">噪音 → 今晚 +1 敌</text>
+
+              <rect x="16" y="72" width="500" height="286" rx="10" fill="#12101c" stroke="#2a2438"/>
+              <text x="32" y="94" font-family="ui-monospace,monospace" font-size="11" fill="#6b655c" letter-spacing="1.4">搜刮地点 · 4 处</text>
+              <g font-family="-apple-system,sans-serif" font-size="12">
+                <g>
+                  <rect x="32" y="106" width="468" height="58" rx="8" fill="#171522" stroke="#2a2438"/>
+                  <text x="46" y="128" font-size="13" fill="#eae4d8">旧排水暗道</text>
+                  <text x="46" y="148" font-size="10.5" fill="#6b655c">耗时 2h · 噪音 3</text>
+                  <rect x="256" y="118" width="108" height="34" rx="7" fill="#d9a94f" opacity=".16" stroke="#d9a94f"/>
+                  <text x="310" y="139" font-size="11" fill="#f2cb80" text-anchor="middle">快搜 · 2h</text>
+                  <rect x="374" y="118" width="108" height="34" rx="7" fill="#ff6f9c" opacity=".12" stroke="#ff6f9c"/>
+                  <text x="428" y="139" font-size="11" fill="#ff6f9c" text-anchor="middle">深挖 · 2h</text>
+                </g>
+                <g>
+                  <rect x="32" y="172" width="468" height="58" rx="8" fill="#171522" stroke="#2a2438"/>
+                  <text x="46" y="194" font-size="13" fill="#eae4d8">废弃补给库</text>
+                  <text x="46" y="214" font-size="10.5" fill="#6b655c">耗时 2h · 噪音 5</text>
+                  <rect x="256" y="184" width="108" height="34" rx="7" fill="#d9a94f" opacity=".16" stroke="#d9a94f"/>
+                  <text x="310" y="205" font-size="11" fill="#f2cb80" text-anchor="middle">快搜 · 2h</text>
+                  <rect x="374" y="184" width="108" height="34" rx="7" fill="#ff6f9c" opacity=".12" stroke="#ff6f9c"/>
+                  <text x="428" y="205" font-size="11" fill="#ff6f9c" text-anchor="middle">深挖 · 2h</text>
+                </g>
+                <g>
+                  <rect x="32" y="238" width="468" height="58" rx="8" fill="#171522" stroke="#2a2438"/>
+                  <text x="46" y="260" font-size="13" fill="#eae4d8">旧研究所后门</text>
+                  <text x="46" y="280" font-size="10.5" fill="#6b655c">耗时 3h · 噪音 4</text>
+                  <rect x="256" y="250" width="108" height="34" rx="7" fill="#d9a94f" opacity=".16" stroke="#d9a94f"/>
+                  <text x="310" y="271" font-size="11" fill="#f2cb80" text-anchor="middle">快搜 · 3h</text>
+                  <rect x="374" y="250" width="108" height="34" rx="7" fill="#ff6f9c" opacity=".12" stroke="#ff6f9c"/>
+                  <text x="428" y="271" font-size="11" fill="#ff6f9c" text-anchor="middle">深挖 · 3h</text>
+                </g>
+                <g>
+                  <rect x="32" y="304" width="468" height="42" rx="8" fill="#0f0d18" stroke="#2a2438" stroke-dasharray="4 4"/>
+                  <text x="46" y="330" font-size="12" fill="#6b655c">封锁线哨点 · 耗时 3h · 噪音 7（行动点不足）</text>
+                </g>
+              </g>
+
+              <rect x="528" y="72" width="256" height="180" rx="10" fill="#12101c" stroke="#2a2438"/>
+              <text x="544" y="96" font-family="ui-monospace,monospace" font-size="11" fill="#6b655c" letter-spacing="1.4">修电台</text>
+              <text x="544" y="130" font-family="-apple-system,sans-serif" font-size="26" fill="#7ad67a" font-weight="700">24%</text>
+              <text x="544" y="150" font-family="-apple-system,sans-serif" font-size="10.5" fill="#6b655c">每次 +12% · 耗 2h + 废料</text>
+              <rect x="544" y="162" width="224" height="7" rx="3.5" fill="#221d30"/>
+              <rect x="544" y="162" width="54" height="7" rx="3.5" fill="#7ad67a"/>
+              <rect x="544" y="186" width="224" height="34" rx="7" fill="#7ad67a" opacity=".14" stroke="#7ad67a"/>
+              <text x="656" y="208" font-family="-apple-system,sans-serif" font-size="11.5" fill="#a8e6a8" text-anchor="middle">修电台 · +12%</text>
+              <text x="544" y="238" font-family="-apple-system,sans-serif" font-size="10" fill="#6b655c">满 100% 解锁夜间空袭</text>
+
+              <rect x="528" y="262" width="256" height="96" rx="10" fill="#12101c" stroke="#2a2438"/>
+              <text x="544" y="284" font-family="ui-monospace,monospace" font-size="11" fill="#6b655c" letter-spacing="1.4">装备位 0 / 2</text>
+              <text x="544" y="308" font-family="-apple-system,sans-serif" font-size="11.5" fill="#eae4d8">临时电网 · 18 废料</text>
+              <text x="544" y="326" font-family="-apple-system,sans-serif" font-size="11.5" fill="#eae4d8">消音棉 · 12 废料</text>
+              <text x="544" y="346" font-family="-apple-system,sans-serif" font-size="10" fill="#6b655c">装备效果在夜晚生效</text>
+
+              <rect x="16" y="372" width="500" height="62" rx="10" fill="#12101c" stroke="#2a2438"/>
+              <text x="32" y="392" font-family="ui-monospace,monospace" font-size="10" fill="#6b655c" letter-spacing="1.2">日志</text>
+              <text x="32" y="412" font-family="-apple-system,sans-serif" font-size="11" fill="#9a9184">搜刮 废弃补给库：+13 废料，噪音 +5</text>
+              <text x="32" y="428" font-family="-apple-system,sans-serif" font-size="11" fill="#ff6f9c">事件：远处传来脚步声，噪音 +2</text>
+
+              <rect x="528" y="372" width="256" height="62" rx="10" fill="#ff6f9c" opacity=".13" stroke="#ff6f9c"/>
+              <text x="656" y="399" font-family="-apple-system,sans-serif" font-size="13" fill="#ff8fb0" text-anchor="middle" font-weight="700">进入夜晚 →</text>
+              <text x="656" y="418" font-family="-apple-system,sans-serif" font-size="10" fill="#c96b8c" text-anchor="middle">剩余小时将作废</text>
+            </svg>
+            <p class="ui-cap">白天：四个地点各给「快搜 / 深挖」两个按钮，右侧修电台与装备位，底部日志实时报噪音变化。这是界面结构示意，不是游戏截图。</p>
+          </div>
+          <div class="ui-pane" id="pane-night" role="tabpanel" aria-labelledby="tab-night" hidden>
+            <svg viewBox="0 0 800 450" role="img" aria-labelledby="uiNightT uiNightD">
+              <title id="uiNightT">余烬3 夜晚界面结构示意</title>
+              <desc id="uiNightD">横屏界面：顶部为波次、军方干扰、特感击杀与基地耐久；中部是废墟剪影、电台塔与逼近的尸群；底部为弹匣、换弹、空袭支援按钮。</desc>
+              <defs>
+                <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#171233"/><stop offset="1" stop-color="#07060d"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#ng)"/>
+              <g opacity=".55" fill="#1c1638">
+                <rect x="20" y="150" width="54" height="110"/><rect x="86" y="176" width="40" height="84"/>
+                <rect x="140" y="136" width="62" height="124"/><rect x="216" y="164" width="36" height="96"/>
+                <rect x="600" y="146" width="58" height="114"/><rect x="672" y="172" width="46" height="88"/>
+                <rect x="730" y="158" width="52" height="102"/>
+              </g>
+              <g fill="#d9a94f" opacity=".22">
+                <rect x="32" y="166" width="5" height="7"/><rect x="100" y="190" width="5" height="7"/>
+                <rect x="156" y="152" width="5" height="7"/><rect x="616" y="160" width="5" height="7"/>
+                <rect x="690" y="186" width="5" height="7"/>
+              </g>
+              <g stroke="#3a3060" stroke-width="2">
+                <line x1="120" y1="120" x2="120" y2="260"/><line x1="96" y1="150" x2="144" y2="150"/>
+                <line x1="104" y1="186" x2="136" y2="186"/><line x1="110" y1="222" x2="130" y2="222"/>
+              </g>
+              <circle cx="120" cy="116" r="4" fill="#ff6f9c" opacity=".9"/>
+              <circle cx="120" cy="116" r="13" fill="none" stroke="#ff6f9c" stroke-opacity=".35"/>
+              <text x="120" y="100" font-family="ui-monospace,monospace" font-size="9" fill="#9a9184" text-anchor="middle">电台塔</text>
+
+              <rect x="0" y="252" width="800" height="18" fill="#0c0a18"/>
+              <line x1="8" y1="253" x2="792" y2="253" stroke="#d9a94f" stroke-opacity=".18"/>
+              <g fill="#1b1633" stroke="#342b54">
+                <rect x="30" y="240" width="52" height="18" rx="9"/><rect x="92" y="246" width="52" height="18" rx="9"/>
+                <rect x="154" y="240" width="52" height="18" rx="9"/><rect x="596" y="246" width="52" height="18" rx="9"/>
+                <rect x="658" y="240" width="52" height="18" rx="9"/><rect x="720" y="246" width="52" height="18" rx="9"/>
+              </g>
+
+              <g>
+                <ellipse cx="300" cy="290" rx="13" ry="17" fill="#0e0c1c" stroke="#2a2348"/>
+                <ellipse cx="368" cy="298" rx="12" ry="16" fill="#0e0c1c" stroke="#2a2348"/>
+                <ellipse cx="438" cy="288" rx="14" ry="18" fill="#0e0c1c" stroke="#2a2348"/>
+                <ellipse cx="512" cy="300" rx="12" ry="16" fill="#0e0c1c" stroke="#2a2348"/>
+                <ellipse cx="580" cy="292" rx="13" ry="17" fill="#0e0c1c" stroke="#2a2348"/>
+              </g>
+              <g>
+                <rect x="380" y="252" width="46" height="44" rx="11" fill="#0e0c1c" stroke="#2a2348"/>
+                <circle cx="403" cy="246" r="10" fill="#12101f"/>
+                <rect x="390" y="234" width="26" height="15" rx="7" fill="#1a1630" stroke="#332a54"/>
+                <line x1="403" y1="256" x2="466" y2="270" stroke="#070612" stroke-width="5.5"/>
+                <line x1="403" y1="256" x2="466" y2="270" stroke="#d9a94f" stroke-opacity=".45" stroke-width="1.5"/>
+                <circle cx="466" cy="270" r="3" fill="#3a3058"/>
+              </g>
+              <g fill="#231c3e" stroke="#3d3260">
+                <rect x="356" y="292" width="54" height="23" rx="11"/><rect x="416" y="298" width="54" height="23" rx="11"/>
+                <rect x="476" y="292" width="54" height="23" rx="11"/>
+              </g>
+
+              <rect x="16" y="14" width="768" height="46" rx="8" fill="#12101c" stroke="#2a2438"/>
+              <g font-family="ui-monospace,monospace" font-size="11" fill="#9a9184">
+                <text x="32" y="34" fill="#ff6f9c">夜晚 · 守卫电台</text>
+                <text x="32" y="50" font-size="10" fill="#6b655c">波次 2 / 2</text>
+                <text x="140" y="34">军方干扰</text><text x="140" y="50" font-size="13" fill="#ff6f9c">35%</text>
+                <text x="228" y="34">特感</text><text x="228" y="50" font-size="13" fill="#eae4d8">0 / 1</text>
+                <text x="300" y="34">已击杀</text><text x="300" y="50" font-size="13" fill="#eae4d8">11</text>
+                <text x="372" y="34">用时</text><text x="372" y="50" font-size="13" fill="#eae4d8">01:24</text>
+              </g>
+              <text x="456" y="34" font-family="ui-monospace,monospace" font-size="11" fill="#9a9184">基地耐久</text>
+              <rect x="456" y="40" width="180" height="8" rx="4" fill="#221d30"/>
+              <rect x="456" y="40" width="126" height="8" rx="4" fill="#7ad67a"/>
+              <text x="646" y="48" font-family="ui-monospace,monospace" font-size="10" fill="#6b655c">70 / 100</text>
+              <rect x="664" y="22" width="108" height="30" rx="7" fill="#1a1526" stroke="#3a2f4c"/>
+              <text x="718" y="42" font-family="-apple-system,sans-serif" font-size="11" fill="#9a9184" text-anchor="middle">返回 / 放弃</text>
+
+              <rect x="16" y="366" width="768" height="68" rx="10" fill="#12101c" stroke="#2a2438"/>
+              <text x="32" y="386" font-family="ui-monospace,monospace" font-size="10" fill="#6b655c" letter-spacing="1.2">弹匣</text>
+              <g>
+                <rect x="32" y="394" width="150" height="12" rx="6" fill="#221d30"/>
+                <rect x="32" y="394" width="96" height="12" rx="6" fill="#d9a94f"/>
+                <text x="192" y="405" font-family="ui-monospace,monospace" font-size="10.5" fill="#9a9184">8 / 12</text>
+              </g>
+              <rect x="250" y="382" width="132" height="42" rx="8" fill="#1a1526" stroke="#3a2f4c"/>
+              <text x="316" y="408" font-family="-apple-system,sans-serif" font-size="12" fill="#eae4d8" text-anchor="middle">换弹 · 2.2s</text>
+              <rect x="396" y="382" width="164" height="42" rx="8" fill="#ff6f9c" opacity=".13" stroke="#ff6f9c"/>
+              <text x="478" y="401" font-family="-apple-system,sans-serif" font-size="12" fill="#ff8fb0" text-anchor="middle">空袭支援</text>
+              <text x="478" y="416" font-family="-apple-system,sans-serif" font-size="9.5" fill="#c96b8c" text-anchor="middle">电台未修复 · 不可用</text>
+              <text x="584" y="398" font-family="-apple-system,sans-serif" font-size="11" fill="#9a9184">点击敌人开火</text>
+              <text x="584" y="416" font-family="-apple-system,sans-serif" font-size="10" fill="#6b655c">点空白处打最靠前的</text>
+            </svg>
+            <p class="ui-cap">夜晚：顶部波次与基地耐久，中部废墟剪影与逼近的尸群，底部弹匣、换弹与空袭。电台没修好，空袭按钮就是灰的。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px;margin-top:clamp(30px,5vw,44px);color:var(--dim);font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase">五名幸存者 · 选 3 名出发</h3>
+      <div class="cast">
+        <article>
+          <h3>老周<span>据点机械师</span></h3>
+          <p class="role">白天 · 修电台</p>
+          <p>修电台更快，更早把进度推到 100% 解锁空袭。</p>
+          <p class="num">repair_bonus +0.35</p>
+        </article>
+        <article>
+          <h3>小满<span>年轻信使</span></h3>
+          <p class="role">白天 · 行动点</p>
+          <p>白天多 2 小时，能多搜一间房或多修一次。</p>
+          <p class="num">action_bonus +2</p>
+        </article>
+        <article>
+          <h3>程叔<span>旧研究所门卫</span></h3>
+          <p class="role">夜晚 · 减伤</p>
+          <p>夜间基地受到的伤害降低，守得更久。</p>
+          <p class="num">damage_reduction 0.25</p>
+        </article>
+        <article>
+          <h3>叶知秋<span>民间电台 DJ</span></h3>
+          <p class="role">夜晚 · 抗干扰</p>
+          <p>第二波干扰减弱，电台与空袭更可靠。</p>
+          <p class="num">jam_resist 0.40</p>
+        </article>
+        <article>
+          <h3>方棋<span>旧城地图测绘员</span></h3>
+          <p class="role">白天 · 搜刮</p>
+          <p>搜刮废料更多，调校台更从容。</p>
+          <p class="num">loot_bonus 0.25</p>
+        </article>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>白天四处搜刮点 · 时间换废料，废料换活路</caption>
+          <thead>
+            <tr><th scope="col">地点</th><th scope="col">耗时</th><th scope="col">基础废料</th><th scope="col">噪音</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">旧排水暗道</th><td class="num">2 h</td><td class="num">8</td><td class="num">3</td></tr>
+            <tr><th scope="row">废弃补给库</th><td class="num">2 h</td><td class="num">13</td><td class="num">5</td></tr>
+            <tr><th scope="row">旧研究所后门</th><td class="num">3 h</td><td class="num">11</td><td class="num">4</td></tr>
+            <tr><th scope="row">封锁线哨点</th><td class="num">3 h</td><td class="num">17</td><td class="num">7</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>调校台 · 四项装备（最多带 2 件，效果在夜晚生效）</caption>
+          <thead>
+            <tr><th scope="col">装备</th><th scope="col">废料</th><th scope="col">作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">临时电网</th><td class="num">18</td><td class="note">布在防线前，减缓接近的敌人</td></tr>
+            <tr><th scope="row">消音棉</th><td class="num">12</td><td class="note">压住白天的动静，今晚少几只</td></tr>
+            <tr><th scope="row">电台功放</th><td class="num">16</td><td class="note">提高电台效率，抵消军方干扰</td></tr>
+            <tr><th scope="row">复装弹药</th><td class="num">14</td><td class="note">补足弹匣，夜里少换一次弹</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dl">
+        <img class="dl-icon" src="https://raw.githubusercontent.com/Slildisn/new-repo/main/site/assets/e3-icon.png" width="192" height="192" alt="《余烬3》应用图标" loading="lazy">
+        <div>
+          <h3>余烬3 v0.1.0 垂直切片</h3>
+          <p>安卓 8.0 及以上 · 横屏 · 离线单机 · <b>2.6 MB</b> debug 构建。安装前需允许「安装未知来源应用」。这是垂直切片，不是完整版。</p>
+        </div>
+        <a class="btn btn--pink" href="https://github.com/Slildisn/new-repo/releases/download/v0.1.0/Ember3-debug.apk" target="_blank" rel="noopener noreferrer">下载 APK<small>v0.1.0</small></a>
+      </div>
+    </div>
+  </article>
+
+  <section class="sec" id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>同一场疫情</h2>
+        <p>灰烬病毒是一种变异狂犬病毒。它不制造怪物，它只是把已经死了的东西重新点亮，然后让它们循着声音找人。</p>
+      </div>
+      <div class="myth">
+        <div>
+          <p class="lede">十年前，病毒撕开旧城区。秦野、阿琳、老陈、小凯、苏晴五人从跨海大桥与天台撤离点赶上最后一班接应，林晚在无线电里一路指挥，直到信号断掉。</p>
+          <p class="lede">十年后旧城区断联，据点缺药、缺电。林晚在据点重建了无线电调度网，把拾荒小队一批批派回旧战场。街区里还留着前作的遗迹：锈蚀的撤离圈、直升机与接应船的残骸、弹痕、十年的植被与积水、旧安全屋。</p>
+          <blockquote class="quote">
+            电台将熄，余烬未冷。今夜，守住最后一段频率。
+            <cite>余烬3 · 标题页</cite>
+          </blockquote>
+        </div>
+        <ul class="principles">
+          <li>
+            <h3><span>01</span>声音是第一资源</h3>
+            <p>三部作品里，枪不是唯一会引来东西的动作。跑动、手电、搜刮、修机器都在报坐标。安静不是风格，是玩法。</p>
+          </li>
+          <li>
+            <h3><span>02</span>频率是唯一的路</h3>
+            <p>林晚从头到尾只在无线电里出现。恢复旧电台、修好据点电台、守住频率——联络本身就是目标。</p>
+          </li>
+          <li>
+            <h3><span>03</span>有些东西打不过</h3>
+            <p>《残响十年》的重装巨怪不可击杀，《余烬3》的第二波必然带干扰。设计上不给「全清」的选项，只给「活着过去」的选项。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>三部作品 · 同一套设定，三种做法</caption>
+          <thead>
+            <tr><th scope="col">作品</th><th scope="col">视角</th><th scope="col">技术</th><th scope="col">核心压力</th><th scope="col">怎么玩到</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">死寂防线</th><td>第一人称 3D</td><td class="note">Three.js + WebGL，单文件</td><td class="note">尸潮与特感，队友会倒</td><td><a href="https://slildisn.github.io/l4d-survival/" target="_blank" rel="noopener noreferrer">浏览器直接玩</a></td></tr>
+            <tr><th scope="row">残响十年</th><td>斜 45° 等距</td><td class="note">纯 2D Canvas，零依赖</td><td class="note">噪音、电量、负重、死亡删档</td><td><a href="https://slildisn.github.io/ember-arena/" target="_blank" rel="noopener noreferrer">浏览器直接玩</a></td></tr>
+            <tr><th scope="row">余烬3</th><td>横屏 16:9 平面</td><td class="note">原生 Kotlin + Canvas 自绘</td><td class="note">行动点与噪音的双重预算</td><td><a href="https://github.com/Slildisn/new-repo/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">下载 APK</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>关于</h3>
+        <p style="font-size:13.5px;color:var(--dim);line-height:1.75;max-width:42ch">
+          《余烬》系列由 CYRENE 制作：一个人、一台手机、一条从第 7 天走到残响之后的线。三部作品都离线可玩，不收集数据，不需要账号。
+        </p>
+        <p class="foot-note">页面上的截图来自各作的实机渲染；余烬3 因未提供截图，使用界面结构示意 SVG。</p>
+      </div>
+      <div>
+        <h3>作品</h3>
+        <ul class="foot-links">
+          <li><a href="https://slildisn.github.io/l4d-survival/" target="_blank" rel="noopener noreferrer">余烬 · 死寂防线</a></li>
+          <li><a href="https://slildisn.github.io/ember-arena/" target="_blank" rel="noopener noreferrer">余烬2 · 残响十年</a></li>
+          <li><a href="https://github.com/Slildisn/new-repo/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">余烬3 · v0.1.0</a></li>
+          <li><a href="https://slildisn.github.io/" target="_blank" rel="noopener noreferrer">CYRENE 主站</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>源码</h3>
+        <ul class="foot-links">
+          <li><a href="https://github.com/Slildisn/l4d-survival" target="_blank" rel="noopener noreferrer">l4d-survival</a></li>
+          <li><a href="https://github.com/Slildisn/ember-arena" target="_blank" rel="noopener noreferrer">ember-arena</a></li>
+          <li><a href="https://github.com/Slildisn/new-repo" target="_blank" rel="noopener noreferrer">new-repo（余烬3）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <span>余烬 EMBER · 末日生存三部曲</span>
+      <span>CYRENE STUDIO · 离线单机 · 无账号 · 无内购</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="查看大图">
+  <img id="lbImg" src="https://raw.githubusercontent.com/Slildisn/l4d-survival/main/docs/shots/l4d-battle.jpg" alt="">
+  <div class="lb-bar">
+    <span id="lbCap"></span>
+    <button type="button" id="lbClose">关闭</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  try{
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- 页内导航平滑滚动 ---------- */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(ev){
+        var id = a.getAttribute('href').slice(1);
+        if(!id) return;
+        var el = document.getElementById(id);
+        if(!el) return;
+        ev.preventDefault();
+        el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+        try{ history.replaceState(null, '', '#' + id); }catch(e){}
+      });
+    });
+
+    /* ---------- 导航高亮 ---------- */
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if('IntersectionObserver' in window && targets.length){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting) return;
+          links.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        });
+      }, {rootMargin:'-45% 0px -50% 0px'});
+      targets.forEach(function(t){ io.observe(t); });
+    }
+
+    /* ---------- 大图查看 ---------- */
+    var lb = document.getElementById('lb');
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    if(lb && typeof lb.showModal === 'function'){
+      document.querySelectorAll('.shot img').forEach(function(img){
+        img.addEventListener('click', function(){
+          var full = img.getAttribute('data-full') || img.src;
+          lbImg.src = full;
+          lbImg.alt = img.alt || '';
+          var fig = img.closest('figure');
+          var cap = fig && fig.querySelector('figcaption');
+          lbCap.textContent = cap ? cap.textContent : '';
+          try{ lb.showModal(); }catch(e){ window.open(full, '_blank', 'noopener'); }
+        });
+      });
+      document.getElementById('lbClose').addEventListener('click', function(){ lb.close(); });
+      lb.addEventListener('click', function(ev){ if(ev.target === lb) lb.close(); });
+    }
+
+    /* ---------- 余烬3 界面示意 tab ---------- */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(o){
+          var on = o === t;
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+          var pane = document.getElementById(o.getAttribute('aria-controls'));
+          if(pane) pane.hidden = !on;
+        });
+      });
+    });
+
+    /* ---------- 灰烬粒子 ---------- */
+    var cvs = document.getElementById('ashCanvas');
+    if(cvs && cvs.getContext){
+      var ctx = cvs.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = 0, h = 0, parts = [], raf = 0, last = 0;
+      function size(){
+        w = cvs.clientWidth; h = cvs.clientHeight;
+        cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = w < 700 ? 26 : 46;
+        parts = [];
+        for(var i = 0; i < n; i++){
+          parts.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: .6 + Math.random() * 1.6,
+            vy: -(6 + Math.random() * 16),
+            vx: (Math.random() - .5) * 7,
+            a: .12 + Math.random() * .34,
+            hot: Math.random() < .22
+          });
+        }
+      }
+      function frame(t){
+        if(!last) last = t;
+        var dt = Math.min((t - last) / 1000, .05); last = t;
+        ctx.clearRect(0, 0, w, h);
+        for(var i = 0; i < parts.length; i++){
+          var p = parts[i];
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if(p.y < -8){ p.y = h + 8; p.x = Math.random() * w; }
+          if(p.x < -8) p.x = w + 8; else if(p.x > w + 8) p.x = -8;
+          ctx.beginPath();
+          ctx.fillStyle = p.hot ? 'rgba(255,111,156,' + p.a + ')' : 'rgba(217,169,79,' + p.a + ')';
+          ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      size();
+      window.addEventListener('resize', function(){
+        if(raf){ cancelAnimationFrame(raf); raf = 0; }
+        size();
+        if(!reduced){ last = 0; raf = requestAnimationFrame(frame); }
+      });
+      if(!reduced){ raf = requestAnimationFrame(frame); }
+      else{
+        ctx.clearRect(0, 0, w, h);
+        for(var k = 0; k < parts.length; k++){
+          var q = parts[k];
+          ctx.beginPath();
+          ctx.fillStyle = q.hot ? 'rgba(255,111,156,' + q.a + ')' : 'rgba(217,169,79,' + q.a + ')';
+          ctx.arc(q.x, q.y, q.r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+    }
+  }catch(err){
+    /* 静态内容仍完整可读 */
+  }
+})();
+</script>
+</body>
+</html>
