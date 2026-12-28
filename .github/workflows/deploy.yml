@@ -1,0 +1,59 @@
+name: deploy
+
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch page
+        run: |
+          set -e
+          curl -fsSL --retry 3 --max-time 60 -o /tmp/page.html "https://aka.doubaocdn.com/s/whpHrWHaV4"
+          echo "md5: $(md5sum /tmp/page.html | cut -d' ' -f1)"
+          [ "$(md5sum /tmp/page.html | cut -d' ' -f1)" = "d77a2edc105091f1e219afe19b80b640" ]
+          cp /tmp/page.html index.html
+
+      - name: commit page
+        run: |
+          set -e
+          git config user.name "CYRENE Site Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "site: 余烬三部曲官网（与源站逐字节一致） [skip ci]"
+          git push
+
+      - name: setup pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: prepare artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
