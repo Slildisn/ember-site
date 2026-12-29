@@ -1,0 +1,37 @@
+name: apk-011-deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/apk-011-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch apk + html
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 90 -o index.html "https://aka.doubaocdn.com/s/ulNOzV3xvE"
+          mkdir -p download
+          curl -fsSL --connect-timeout 10 --max-time 240 -o download/Ember3-debug.apk "https://aka.doubaocdn.com/s/pVnXUAnup1"
+          python3 - <<'PY'
+          import hashlib
+          hot = open('index.html', encoding='utf-8').read()
+          assert 'v0.1.1' in hot and 'v0.1.0' not in hot
+          assert hot.count('download/Ember3-debug.apk') == 3
+          d = open('download/Ember3-debug.apk','rb').read()
+          assert d[:2] == b'PK'
+          h = hashlib.sha256(d).hexdigest()
+          assert h == '82723f99b4b8c6ea94f378d369559b9df3a6fe4cc726ec6d19d334735da2557b', h
+          print('html', len(hot.encode()), 'apk', len(d), h)
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "bot@cyrene.local"
+          git add index.html download/Ember3-debug.apk
+          git commit -m "site: 上 v0.1.1 APK（新图标）并更新版本文案"
+          git push
