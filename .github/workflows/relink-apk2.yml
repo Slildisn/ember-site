@@ -1,0 +1,32 @@
+name: relink-apk2
+on:
+  push:
+    paths:
+      - '.github/workflows/relink-apk2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch html
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 60 -o index.html "https://aka.doubaocdn.com/s/v2DTEa4y5c"
+          ls -l download/Ember3-debug.apk
+          python3 - <<'PY'
+          h = open('index.html', encoding='utf-8').read()
+          assert h.count('download/Ember3-debug.apk') == 3, h.count('download/Ember3-debug.apk')
+          assert 'releases/download/v0.1.0/Ember3-debug.apk' not in h
+          print('html bytes', len(h.encode()))
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "bot@cyrene.local"
+          git rm -q .github/workflows/relink-apk.yml || true
+          git add index.html
+          git commit -m "site: 对照表下载链接也改为站内直下"
+          git push
