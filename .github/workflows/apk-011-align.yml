@@ -1,0 +1,27 @@
+name: apk-011-align
+on:
+  push:
+    paths:
+      - '.github/workflows/apk-011-align.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch canonical apk (release build)
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 180 -o new.apk "https://aka.doubaocdn.com/s/2vghWZxfU8"
+          ls -l new.apk
+          sha256sum new.apk
+          test $(stat -c%s new.apk) -eq 2692286
+      - name: replace site download
+        run: |
+          set -eux
+          git rm -q download/Ember3-0.1.1.apk || true
+          cp new.apk download/Ember3-0.1.1.apk
+          git add -A
+          git -c user.name=ember-bot -c user.email=bot@local commit -m "chore: 站内 APK 与 Release 统一为同一构建"
+          git push
