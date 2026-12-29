@@ -1,0 +1,37 @@
+name: apk-011-site
+on:
+  push:
+    paths:
+      - '.github/workflows/apk-011-site.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch apk and html
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 120 -o download/Ember3-0.1.1.apk "https://aka.doubaocdn.com/s/0SaW2CXYEU"
+          curl -fsSL --connect-timeout 10 --max-time 90 -o index.html "https://aka.doubaocdn.com/s/SFfUwzPg79"
+          python3 - <<'PY'
+          import hashlib
+          a = open('download/Ember3-0.1.1.apk','rb').read()
+          assert a[:2] == b'PK' and len(a) == 2692284, len(a)
+          h = open('index.html', encoding='utf-8').read()
+          assert h.count('download/Ember3-0.1.1.apk') == 3, h.count('download/Ember3-0.1.1.apk')
+          assert 'Ember3-debug.apk' not in h
+          assert 'lockup-mark' in h and 'brand-mark' in h
+          print('apk', len(a), hashlib.sha256(a).hexdigest())
+          print('html', len(h.encode()))
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "bot@cyrene.local"
+          if [ -f download/Ember3-debug.apk ]; then git mv download/Ember3-debug.apk download/Ember3-0.1.0.apk; fi
+          git add index.html download/Ember3-0.1.1.apk
+          git commit -m "site: APK 升到 v0.1.1（新图标），旧包留档 0.1.0"
+          git push
