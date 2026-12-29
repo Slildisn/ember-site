@@ -1,0 +1,35 @@
+name: relink-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/relink-apk.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch html and apk
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 60 -o index.html "https://aka.doubaocdn.com/s/B2ITGuj2zX"
+          mkdir -p download
+          curl -fsSL --connect-timeout 10 --max-time 180 -o download/Ember3-debug.apk "https://github.com/Slildisn/new-repo/releases/download/v0.1.0/Ember3-debug.apk"
+          python3 - <<'PY'
+          h = open('index.html', encoding='utf-8').read()
+          assert 'download/Ember3-debug.apk' in h, 'html missing direct link'
+          assert h.count('releases/download/v0.1.0/Ember3-debug.apk') == 0, 'old release link remains'
+          a = open('download/Ember3-debug.apk', 'rb').read()
+          assert a[:2] == b'PK', 'apk is not a zip'
+          assert 2_500_000 < len(a) < 2_900_000, len(a)
+          print('html bytes', len(h.encode()), 'apk bytes', len(a))
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "bot@cyrene.local"
+          git add index.html download/Ember3-debug.apk
+          git commit -m "site: APK 改为站内直下，不再跳 GitHub Release"
+          git push
