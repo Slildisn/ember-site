@@ -1,0 +1,31 @@
+name: biglogo-deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/biglogo-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch html
+        run: |
+          set -eux
+          curl -fsSL --connect-timeout 10 --max-time 90 -o index.html "https://aka.doubaocdn.com/s/GoYMDlSbAU"
+          python3 - <<'PY'
+          h = open('index.html', encoding='utf-8').read()
+          for k in ['lockup-mark', 'lockup-cn', 'lockup-en', 'lockup-tag', 'brand-mark']:
+              assert k in h, k
+          assert h.count('download/Ember3-debug.apk') == 3
+          print('html bytes', len(h.encode()))
+          PY
+      - name: commit
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "bot@cyrene.local"
+          git add index.html
+          git commit -m "site: 重做首屏大 LOGO（徽标 + 字标锁定组合）"
+          git push
